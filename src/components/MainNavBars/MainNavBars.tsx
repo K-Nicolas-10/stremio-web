@@ -22,6 +22,7 @@ const ALL_TABS = [
     { id: 'library', label: 'Library', icon: 'library', href: '/library' },
     { id: 'calendar', label: 'Calendar', icon: 'calendar', href: '/calendar' },
     { id: 'addons', label: 'ADDONS', icon: 'addons', href: '/addons' },
+    { id: 'themes', label: 'Themes', icon: 'themes', href: '/themes' },
     { id: 'settings', label: 'SETTINGS', icon: 'settings', href: '/settings' },
 ] as const;
 

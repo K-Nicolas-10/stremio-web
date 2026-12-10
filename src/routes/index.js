@@ -9,6 +9,7 @@ const { default: Details } = require('./Details');
 const NotFound = require('./NotFound');
 const Search = require('./Search');
 const { default: Settings } = require('./Settings');
+const Themes = require('./Themes');
 const Player = require('./Player');
 const Intro = require('./Intro');
 const { default: UserProfiles } = require('./UserProfiles');
@@ -25,6 +26,7 @@ module.exports = {
     NotFound,
     Search,
     Settings,
+    Themes,
     Player,
     Intro,
     UserProfiles,

@@ -17,10 +17,11 @@ const { default: ShortcutsModal } = require('./ShortcutsModal');
 const { default: GamepadModal } = require('./GamepadModal');
 const { default: ProfileSessionGate } = require('./ProfileSessionGate');
 const { default: useInterfaceScale } = require('./useInterfaceScale');
+const { default: ThemeDeckRuntime } = require('stremio/themeDeck/ThemeDeckRuntime');
 const styles = require('./styles');
 
 const ProtectedRoutes = withCoreSuspender(Routes);
-const NAVIGATE_TABS_ROUTES = ['/', '/discover', '/library', '/calendar', '/addons', '/settings'];
+const NAVIGATE_TABS_ROUTES = ['/', '/discover', '/library', '/calendar', '/addons', '/themes', '/settings'];
 
 const App = () => {
     const core = useCore();
@@ -198,6 +199,7 @@ const App = () => {
                                     <SearchParamsHandler />
                                     <DeepLinkHandler />
                                     <ShellOpenHandler />
+                                    <ThemeDeckRuntime />
                                     <UpdaterBanner className={styles['updater-banner-container']} />
                                     <ProfileSessionGate>
                                         <ProtectedRoutes />

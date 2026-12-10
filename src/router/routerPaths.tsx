@@ -66,6 +66,12 @@ export default [
         element: <routes.Addons />,
     },
     {
+        id: 'themes',
+        path: '/themes',
+        view: 3,
+        element: <routes.Themes />,
+    },
+    {
         id: 'settings',
         path: '/settings/:page?/:profileId?/:section?',
         view: 3,
