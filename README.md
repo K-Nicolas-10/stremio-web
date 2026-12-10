@@ -2,7 +2,25 @@
 
 <img src="/assets/images/stremio_symbol.png" width="90" alt="Stremio logo">
 
-# Stremio Web
+# Stremio Web — Theme Studio Fork
+
+A custom fork of official **[Stremio/stremio-web](https://github.com/Stremio/stremio-web)** featuring a native left-sidebar **Themes** tab (`/themes`), Universal Theme Ruleset v1.0 (`.theme.css` & `.stremio-theme.json` import/export), and two handcrafted built-in themes:
+- **Warm Slate** — Minimalist, human darkroom cinema theme with **DM Sans** & **Newsreader** typography, frosted stone surfaces, subtle paper grain, and layered physical shadows.
+- **Winter Hearth** — Warm Christmas atmosphere with a high-definition **living stone fireplace** (60fps flames & embers), **draped pine & vintage C7 filament lights**, and **gentle, slow, clump-free snowfall** (auto-pauses during playback).
+
+### Launch Inside Official Stremio (Windows & Linux)
+
+- **Web Browser (Windows, Linux, macOS):** Open **[https://k-nicolas-10.github.io/stremio-web/](https://k-nicolas-10.github.io/stremio-web/)** (connects automatically to your local Stremio streaming server).
+- **Official Stremio 5 on Windows (`stremio-shell-ng`):**
+  ```powershell
+  stremio-shell-ng.exe --webui-url="https://k-nicolas-10.github.io/stremio-web/"
+  ```
+- **Official Stremio on Linux (Flatpak):**
+  ```bash
+  flatpak run com.stremio.Stremio --url "https://k-nicolas-10.github.io/stremio-web/"
+  ```
+
+---
 
 **Freedom to Stream** — the official web UI of [Stremio](https://www.stremio.com), a modern media center that's a one-stop solution for your video entertainment.
 
