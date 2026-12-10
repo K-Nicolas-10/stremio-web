@@ -6,6 +6,69 @@ This guide is written for both humans and AI coding agents working on **`K-Nicol
 - **Default Branch:** `development`
 - **Published Live Site:** `https://k-nicolas-10.github.io/stremio-web/`
 - **Deploy Workflow:** `.github/workflows/deploy-fork-pages.yml`
+- **Companion Theme Toolkit Repo:** `https://github.com/K-Nicolas-10/stremio-theme-deck`
+
+---
+
+## 0. How the Two Repos Talk to Each Other
+
+There are **two repositories** that share the same theme engine, themes, and HD ambient effects:
+
+```text
+K-Nicolas-10/stremio-theme-deck              K-Nicolas-10/stremio-web
+(Source toolkit, tests, standalone           (Official Stremio Web fork ->
+ .plugin.js & .theme.css releases)            GitHub Pages live app)
+┌──────────────────────────────┐             ┌──────────────────────────────┐
+│ src/core/*                   │ ── sync ──▶ │ src/themeDeck/core/*         │
+│ src/themes/*                 │ ── sync ──▶ │ src/themeDeck/themes/*       │
+│ src/effects/*                │ ── sync ──▶ │ src/themeDeck/effects/*      │
+│ tests/core.test.mjs          │             │ src/themeDeck/ThemeDeck...   │
+│ preview/index.html           │             │ src/routes/Themes/*          │
+│ dist/*.plugin.js             │             │ build/ -> GitHub Pages       │
+└──────────────────────────────┘             └──────────────────────────────┘
+```
+
+- **No runtime coupling:** `stremio-web` bundles `src/themeDeck/` directly via Webpack at build time. It does **not** fetch JS/CSS from `stremio-theme-deck` at runtime (fast, offline-safe, zero CORS issues).
+- **Shared files (1:1 identical):**
+  - `stremio-theme-deck/src/core/` ↔ `stremio-web/src/themeDeck/core/`
+  - `stremio-theme-deck/src/themes/` ↔ `stremio-web/src/themeDeck/themes/`
+  - `stremio-theme-deck/src/effects/` ↔ `stremio-web/src/themeDeck/effects/`
+- **Repo-specific files (do NOT overwrite across repos):**
+  - `stremio-theme-deck/src/ui/` & `src/index.js` — standalone plugin/userscript wrapper.
+  - `stremio-web/src/themeDeck/index.js`, `src/themeDeck/ThemeDeckRuntime.js`, and `src/routes/Themes/` — native React Router & `MainNavBars` integration inside official Stremio.
+
+### Syncing Changes Between the Two Repos
+
+**Option A — You edited `stremio-theme-deck` (recommended when updating themes/effects + running unit tests):**
+```bash
+# From the stremio-theme-deck workspace root:
+npm run build && npm test
+
+# Sync shared engine, themes, and effects into the official Stremio fork:
+cp -r src/core src/themes src/effects stremio-web-fork/src/themeDeck/
+
+# Rebuild and publish the Stremio fork:
+cd stremio-web-fork
+npx --yes pnpm@11.8.0 run build
+git add src/themeDeck/
+git commit -m "chore(themes): sync theme engine and assets from stremio-theme-deck"
+git push origin development
+```
+
+**Option B — You edited `stremio-web/src/themeDeck/` directly (sync back to keep standalone plugin/tests in lockstep):**
+```bash
+# From the stremio-theme-deck workspace root:
+cp -r stremio-web-fork/src/themeDeck/core \
+      stremio-web-fork/src/themeDeck/themes \
+      stremio-web-fork/src/themeDeck/effects \
+      src/
+npm run build && npm test
+git add src/ dist/ themes/
+git commit -m "chore: sync theme updates back from stremio-web fork"
+git push origin main
+```
+
+**Optional — Direct `.theme.css` import at runtime:** Because `stremio-theme-deck` publishes standalone `.theme.css` files under `themes/*.theme.css`, anyone using the live `stremio-web` fork can also import any raw GitHub `.theme.css` URL from `stremio-theme-deck` (or any community repo) straight inside the **Themes → + Import Theme** URL box.
 
 ---
 
