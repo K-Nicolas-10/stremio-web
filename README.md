@@ -20,6 +20,8 @@ A custom fork of official **[Stremio/stremio-web](https://github.com/Stremio/str
   flatpak run com.stremio.Stremio --url "https://k-nicolas-10.github.io/stremio-web/"
   ```
 
+> **Updating & Publishing Guide (for Humans & Coding Agents):** See [**UPDATE_AND_PUBLISH.md**](UPDATE_AND_PUBLISH.md) for the full edit → local Stremio test → GitHub Pages publish workflow and cache-busting tips.
+
 ---
 
 **Freedom to Stream** — the official web UI of [Stremio](https://www.stremio.com), a modern media center that's a one-stop solution for your video entertainment.
